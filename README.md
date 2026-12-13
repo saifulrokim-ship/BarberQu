@@ -9,9 +9,30 @@ dapat mengelola antrean online maupun walk-in dalam satu daftar FIFO.
 
 ---
 
+## Masalah & Pengguna
+
+**Masalah.** Barbershop kecil sering mencatat antrean di buku atau kertas. Pelanggan harus
+datang dan menunggu tanpa tahu berapa lama lagi. Petugas juga sulit mencampur antrean
+online (pesan WhatsApp) dengan pelanggan walk-in dalam satu urutan yang adil.
+
+**Pengguna.**
+
+| Pengguna | Kebutuhan |
+|---|---|
+| Pelanggan | Daftar antrean dari mana saja, lalu memantau status dan estimasi waktu tunggu lewat kode referensi. |
+| Petugas/kasir barbershop | Melihat satu daftar antrean (online + walk-in), memanggil nomor berikutnya, dan mengubah status pelanggan. |
+| Pemilik barbershop | Mengatur daftar layanan, harga, dan estimasi durasi. |
+
+**Solusi.** BarberQ mencatat antrean per hari secara FIFO, memberi kode referensi unik, dan
+menyediakan halaman cek status tanpa login. Data contoh sudah tersedia di `database/barberq.sql`,
+jadi aplikasi dapat langsung dicoba tanpa mengisi data dari nol.
+
+---
+
 ## Tangkapan Layar
 
-Diambil dari aplikasi yang berjalan di `http://localhost/barberQu/` dengan data contoh.
+Gambar tersimpan di folder `docs/screenshots/` dan diambil dari aplikasi yang berjalan di
+`http://localhost/barberQu/` dengan data contoh.
 
 **Beranda** — statistik hari ini, nomor yang sedang dilayani, daftar antrean, dan daftar harga.
 
@@ -108,37 +129,40 @@ barberQu/
 │   └── barberq.sql            # Struktur + data contoh (impor via phpMyAdmin)
 ├── tests/
 │   └── uji_validasi.php       # Uji validasi CLI (BVA)
+├── docs/
+│   └── screenshots/           # Gambar tangkapan layar untuk README
 └── README.md
 ```
 
 ---
 
-## 4. Cara Menjalankan di XAMPP
+## 4. Cara Menjalankan di Laragon
 
 ### Langkah 1 — Salin proyek
-Letakkan folder proyek di dalam `htdocs`, misalnya:
+Letakkan folder proyek di dalam folder `www` Laragon, misalnya:
 
 ```
-C:\xampp\htdocs\barberQu
+C:\laragon\www\barberQu
 ```
 
 ### Langkah 2 — Nyalakan layanan
-Buka **XAMPP Control Panel**, klik **Start** pada **Apache** dan **MySQL**.
+Buka **Laragon**, klik **Start All** agar **Apache** (atau Nginx) dan **MySQL/MariaDB** berjalan.
 
 ### Langkah 3 — Impor database
-1. Buka `http://localhost/phpmyadmin`.
-2. Klik tab **Import**.
-3. Pilih file `database/barberq.sql`, lalu klik **Go/Import**.
+1. Klik kanan ikon Laragon → **Database** → **HeidiSQL** (atau buka phpMyAdmin dari menu Laragon).
+2. Pilih koneksi lokal, lalu buka menu **File → Run SQL file** (HeidiSQL) atau tab **Import**
+   (phpMyAdmin).
+3. Pilih file `database/barberq.sql`, lalu jalankan.
 4. Script akan otomatis membuat database `barberq` beserta ketiga tabel dan data contoh.
 
-Alternatif lewat terminal (Windows + Git Bash):
+Alternatif lewat terminal (Windows + Git Bash, sesuaikan versi MySQL/MariaDB):
 
 ```bash
-C:/xampp/mysql/bin/mysql.exe -u root < database/barberq.sql
+C:/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysql.exe -u root < database/barberq.sql
 ```
 
 ### Langkah 4 — Periksa konfigurasi
-Buka `config/database.php`. Nilai default sudah cocok untuk XAMPP:
+Buka `config/database.php`. Nilai default sudah cocok untuk Laragon (user `root`, password kosong):
 
 ```php
 define('DB_HOST', '127.0.0.1');
@@ -155,15 +179,18 @@ Jika MySQL Anda memakai password, isi `DB_PASS` sesuai password tersebut.
 http://localhost/barberQu/
 ```
 
+Jika folder proyek ingin dibuka sebagai domain sendiri, klik kanan ikon Laragon →
+**Tunnels/Preferences** → **Auto virtual hosts**, lalu buka `http://barberqu.test/`.
+
 ### Jika muncul “Koneksi database gagal”
 Pastikan:
-1. MySQL sudah berjalan dan database `barberq` sudah diimpor.
-2. Ekstensi `pdo_mysql` aktif pada `C:\xampp\php\php.ini`. Cari baris
+1. MySQL/MariaDB sudah berjalan dan database `barberq` sudah diimpor.
+2. Ekstensi `pdo_mysql` aktif. Buka **Laragon → Menu → PHP → php.ini**, cari baris
    `;extension=pdo_mysql`, hapus tanda titik koma di depannya menjadi:
    ```ini
    extension=pdo_mysql
    ```
-   Simpan, lalu restart Apache.
+   Simpan, lalu restart Apache/PHP.
 
 ---
 
@@ -278,10 +305,10 @@ node/edge CFG.
 php tests/uji_validasi.php
 ```
 
-Menggunakan PHP bawaan XAMPP:
+Menggunakan PHP bawaan Laragon:
 
 ```bash
-C:/xampp/php/php.exe tests/uji_validasi.php
+C:/laragon/bin/php/php.exe tests/uji_validasi.php
 ```
 
 Skrip memeriksa batas nama (100/101 karakter), WhatsApp (9/10/13/14 digit), format `+62`,

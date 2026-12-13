@@ -4,6 +4,27 @@
 .DS_Store
 Thumbs.db
 
+# Rahasia / konfigurasi lokal
+.env
+.env.*
+!.env.example
+*.local.php
+
+# Dependensi (proyek ini tidak memakainya, tetap diabaikan)
+vendor/
+node_modules/
+package-lock.json
+composer.lock
+
+# Riwayat chat dan file asisten AI
+.freebuff/
+.chat-history/
+chat-history/
+chat_history/
+*.chatlog
+*.chatlog.json
+*riwayat-chat*
+
 # Log dan file sementara
 *.log
 *.tmp
