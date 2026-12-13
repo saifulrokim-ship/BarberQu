@@ -1,0 +1,9 @@
+# Editor dan sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Log dan file sementara
+*.log
+*.tmp

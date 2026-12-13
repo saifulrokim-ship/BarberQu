@@ -1,0 +1,687 @@
+/* =====================================================================
+   BarberQ - Tema barbershop: hitam, putih, abu-abu, aksen emas
+   ===================================================================== */
+
+:root {
+    --bq-black: #0b0b0c;
+    --bq-ink: #16161a;
+    --bq-ink-soft: #232329;
+    --bq-gold: #c9a45c;
+    --bq-gold-dark: #a8843f;
+    --bq-gold-soft: #f3e8d2;
+    --bq-gray: #6d6d75;
+    --bq-gray-light: #a9a9b2;
+    --bq-soft: #f5f3ee;
+    --bq-border: #e4e0d7;
+    --bq-white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--bq-soft);
+    color: var(--bq-ink);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+a {
+    color: var(--bq-gold-dark);
+}
+
+a:hover {
+    color: var(--bq-black);
+}
+
+.text-gold {
+    color: var(--bq-gold) !important;
+}
+
+.text-secondary-light {
+    color: #b9b9c2;
+}
+
+/* ---------------------------------------------------------------------
+   Navigasi
+   ------------------------------------------------------------------- */
+.bq-navbar {
+    background-color: rgba(11, 11, 12, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.28);
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.bq-navbar .navbar-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+}
+
+.brand-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.bq-navbar .nav-link {
+    color: #cfcfd6;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.5rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.bq-navbar .nav-link:hover {
+    color: var(--bq-white);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.bq-navbar .nav-link.active {
+    color: var(--bq-gold);
+}
+
+.bq-navbar .navbar-toggler {
+    border-color: rgba(201, 164, 92, 0.5);
+}
+
+/* ---------------------------------------------------------------------
+   Tombol
+   ------------------------------------------------------------------- */
+.btn-gold {
+    background-color: var(--bq-gold);
+    border: 1px solid var(--bq-gold);
+    color: var(--bq-black);
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+    background-color: var(--bq-gold-dark);
+    border-color: var(--bq-gold-dark);
+    color: var(--bq-black);
+}
+
+.btn-outline-gold {
+    border: 1px solid var(--bq-gold);
+    color: var(--bq-gold);
+    font-weight: 600;
+    border-radius: 0.5rem;
+}
+
+.btn-outline-gold:hover,
+.btn-outline-gold:focus {
+    background-color: var(--bq-gold);
+    border-color: var(--bq-gold);
+    color: var(--bq-black);
+}
+
+.btn-dark-soft {
+    background-color: var(--bq-ink);
+    border-color: var(--bq-ink);
+    color: var(--bq-white);
+}
+
+.btn-dark-soft:hover {
+    background-color: #000;
+    color: var(--bq-gold);
+}
+
+/* ---------------------------------------------------------------------
+   Hero
+   ------------------------------------------------------------------- */
+.bq-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(1000px 460px at 82% -10%, rgba(201, 164, 92, 0.20), transparent 62%),
+        linear-gradient(140deg, #0b0b0c 0%, #17171b 55%, #101013 100%);
+    color: var(--bq-white);
+    padding: 5rem 0 4.5rem;
+}
+
+.bq-hero::before,
+.bq-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(201, 164, 92, 0.18);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.bq-hero::before {
+    width: 460px;
+    height: 460px;
+    right: -140px;
+    top: -160px;
+}
+
+.bq-hero::after {
+    width: 620px;
+    height: 620px;
+    left: -260px;
+    bottom: -380px;
+}
+
+.bq-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bq-gold);
+    border: 1px solid rgba(201, 164, 92, 0.45);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+    line-height: 1.1;
+    margin-bottom: 1.1rem;
+}
+
+.hero-title .text-gold {
+    font-style: italic;
+}
+
+.hero-subtitle {
+    color: #bdbdc7;
+    font-size: 1.03rem;
+    max-width: 36rem;
+    line-height: 1.75;
+}
+
+/* Kartu nomor antrean besar */
+.hero-ticket {
+    background: linear-gradient(160deg, #1d1d22, #101013);
+    border: 1px solid rgba(201, 164, 92, 0.35);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hero-ticket .label {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bq-gray-light);
+}
+
+.hero-ticket .nomor {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--bq-gold);
+}
+
+/* ---------------------------------------------------------------------
+   Kartu & seksi
+   ------------------------------------------------------------------- */
+.section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.section-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bq-gold-dark);
+}
+
+.bq-card {
+    background-color: var(--bq-white);
+    border: 1px solid var(--bq-border);
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(16, 16, 20, 0.04);
+}
+
+.bq-card-header {
+    background-color: var(--bq-white);
+    border-bottom: 1px solid var(--bq-border);
+    border-radius: 1rem 1rem 0 0 !important;
+    padding: 1rem 1.25rem;
+}
+
+.stat-card {
+    background-color: var(--bq-white);
+    border: 1px solid var(--bq-border);
+    border-radius: 0.9rem;
+    padding: 1.1rem 1.25rem;
+    height: 100%;
+}
+
+.stat-card .stat-value {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--bq-black);
+}
+
+.stat-card .stat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bq-gray);
+}
+
+.stat-card .stat-icon {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background-color: var(--bq-soft);
+    color: var(--bq-gold-dark);
+    font-size: 1.1rem;
+}
+
+.service-card {
+    background-color: var(--bq-white);
+    border: 1px solid var(--bq-border);
+    border-radius: 1rem;
+    padding: 1.4rem;
+    height: 100%;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(201, 164, 92, 0.55);
+    box-shadow: 0 16px 34px rgba(16, 16, 20, 0.10);
+}
+
+.service-price {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--bq-black);
+    font-weight: 700;
+}
+
+.service-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bq-black);
+    color: var(--bq-gold);
+    font-size: 1.15rem;
+}
+
+.step-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--bq-gold-soft);
+    color: var(--bq-gold-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------
+   Formulir
+   ------------------------------------------------------------------- */
+.form-label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--bq-ink);
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #d6d2c9;
+    border-radius: 0.6rem;
+    padding: 0.65rem 0.9rem;
+    background-color: var(--bq-white);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--bq-gold);
+    box-shadow: 0 0 0 0.22rem rgba(201, 164, 92, 0.22);
+}
+
+.input-group-text {
+    background-color: var(--bq-soft);
+    border-color: #d6d2c9;
+    color: var(--bq-gray);
+}
+
+.form-text {
+    font-size: 0.8rem;
+    color: var(--bq-gray);
+}
+
+/* ---------------------------------------------------------------------
+   Tabel
+   ------------------------------------------------------------------- */
+.table-bq {
+    --bs-table-bg: transparent;
+    margin-bottom: 0;
+    font-size: 0.92rem;
+}
+
+.table-bq thead th {
+    background-color: var(--bq-soft);
+    color: var(--bq-gray);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--bq-border);
+    white-space: nowrap;
+    padding: 0.8rem 1rem;
+}
+
+.table-bq tbody td {
+    vertical-align: middle;
+    padding: 0.85rem 1rem;
+    border-color: #efece5;
+}
+
+.table-bq tbody tr:hover {
+    background-color: #faf8f4;
+}
+
+.queue-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    padding: 0 0.5rem;
+    border-radius: 0.6rem;
+    background-color: var(--bq-black);
+    color: var(--bq-gold);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.nomor-besar {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 5.5rem;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--bq-gold);
+}
+
+.kode-referensi {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   Bukti pendaftaran
+   ------------------------------------------------------------------- */
+.bukti-tiket {
+    border: 1px dashed rgba(201, 164, 92, 0.7);
+    border-radius: 1rem;
+    background: linear-gradient(160deg, #fffdf8, #f7f2e6);
+    padding: 1.5rem;
+    position: relative;
+}
+
+.bukti-tiket::before,
+.bukti-tiket::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 26px;
+    height: 26px;
+    background-color: var(--bq-soft);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.bukti-tiket::before {
+    left: -13px;
+    border-right: 1px dashed rgba(201, 164, 92, 0.7);
+}
+
+.bukti-tiket::after {
+    right: -13px;
+    border-left: 1px dashed rgba(201, 164, 92, 0.7);
+}
+
+.bukti-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed #e2d8c3;
+    font-size: 0.92rem;
+}
+
+.bukti-row:last-child {
+    border-bottom: 0;
+}
+
+.bukti-row .label {
+    color: var(--bq-gray);
+}
+
+.bukti-row .value {
+    font-weight: 600;
+    text-align: right;
+}
+
+/* ---------------------------------------------------------------------
+   Status
+   ------------------------------------------------------------------- */
+.status-timeline {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    position: relative;
+    margin-top: 1.5rem;
+}
+
+.status-timeline::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background-color: #e6e1d7;
+    z-index: 0;
+}
+
+.status-step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    flex: 1;
+}
+
+.status-step .dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin: 0 auto 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ece8df;
+    color: var(--bq-gray);
+    font-size: 0.95rem;
+    border: 2px solid var(--bq-white);
+}
+
+.status-step .teks {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--bq-gray);
+}
+
+.status-step.aktif .dot {
+    background-color: var(--bq-gold);
+    color: var(--bq-black);
+}
+
+.status-step.aktif .teks {
+    color: var(--bq-black);
+}
+
+.status-step.selesai .dot {
+    background-color: #1f8a4c;
+    color: var(--bq-white);
+}
+
+.status-step.selesai .teks {
+    color: #1f8a4c;
+}
+
+/* ---------------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------------- */
+.bq-footer {
+    background-color: var(--bq-black);
+    color: #cfcfd6;
+    border-top: 3px solid var(--bq-gold);
+}
+
+.footer-title {
+    color: var(--bq-white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.footer-links li {
+    margin-bottom: 0.55rem;
+    font-size: 0.9rem;
+}
+
+.footer-links a {
+    color: #b9b9c2;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--bq-gold);
+}
+
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.12);
+    margin: 2rem 0 1.25rem;
+}
+
+/* ---------------------------------------------------------------------
+   Lain-lain
+   ------------------------------------------------------------------- */
+.bq-alert {
+    border-radius: 0.75rem;
+}
+
+.badge {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.45em 0.7em;
+}
+
+.capacity-bar {
+    height: 8px;
+    border-radius: 999px;
+    background-color: #e8e4db;
+    overflow: hidden;
+}
+
+.capacity-bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--bq-gold), var(--bq-gold-dark));
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--bq-gray);
+}
+
+.empty-state i {
+    font-size: 2.2rem;
+    color: var(--bq-gold);
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.layanan-terpilih {
+    background-color: var(--bq-soft);
+    border: 1px solid var(--bq-border);
+    border-radius: 0.75rem;
+    padding: 0.9rem 1rem;
+}
+
+@media (max-width: 575.98px) {
+    .bq-hero {
+        padding: 3.25rem 0 3rem;
+    }
+
+    .hero-ticket .nomor {
+        font-size: 3.5rem;
+    }
+
+    .nomor-besar {
+        font-size: 4rem;
+    }
+
+    .bukti-tiket::before,
+    .bukti-tiket::after {
+        display: none;
+    }
+
+    .table-bq {
+        font-size: 0.85rem;
+    }
+}
+
+@media print {
+    .bq-navbar,
+    .bq-footer,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+}
