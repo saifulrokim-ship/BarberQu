@@ -9,6 +9,32 @@ dapat mengelola antrean online maupun walk-in dalam satu daftar FIFO.
 
 ---
 
+## Tangkapan Layar
+
+Diambil dari aplikasi yang berjalan di `http://localhost/barberQu/` dengan data contoh.
+
+**Beranda** — statistik hari ini, nomor yang sedang dilayani, daftar antrean, dan daftar harga.
+
+![Beranda](docs/screenshots/beranda.png)
+
+**Daftar Antrean** — formulir pendaftaran online.
+
+![Daftar Antrean](docs/screenshots/daftar-antrean.png)
+
+**Cek Status** — hasil pelacakan dengan kode referensi `BQ-DEMO05`.
+
+![Cek Status](docs/screenshots/cek-status.png)
+
+**Pengelolaan Antrean** — daftar gabungan online + walk-in, panggil antrean, dan riwayat.
+
+![Pengelolaan Antrean](docs/screenshots/pengelolaan-antrean.png)
+
+**Pengelolaan Layanan** — tabel layanan, harga, dan durasi.
+
+![Pengelolaan Layanan](docs/screenshots/pengelolaan-layanan.png)
+
+---
+
 ## 1. Fitur
 
 ### Pendaftaran Antrean (online)
